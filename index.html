@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Portfolio étudiant de Diane Lanau, étudiante en BUT GEII." />
   <title>Diane Lanau | Portfolio GEII</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=mission-sophie" />
 
   <style>
     :root {
@@ -490,10 +490,10 @@
     }
   </style>
 
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=mission-sophie"></script>
 </head>
 
-<body>
+<body class="portfolio-home">
   <header class="site-header">
     <nav class="navbar container" aria-label="Navigation principale">
       <a class="logo" href="#accueil" aria-label="Retour à l'accueil">Diane Lanau</a>
@@ -509,6 +509,7 @@
         <li><a href="#apropos">À propos</a></li>
         <li><a href="#parcours">Parcours</a></li>
         <li><a href="#projets">Projets</a></li>
+        <li><a href="pages/mission-sophie.html">ISS</a></li>
         <li><a href="#competences">Compétences</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -517,6 +518,12 @@
 
   <main>
     <section id="accueil" class="hero section-padding">
+      <div class="rocket-route container">
+        <a class="mission-rocket" href="pages/mission-sophie.html">
+          <span class="rocket-icon" aria-hidden="true">🚀</span>
+          <span class="rocket-message">Retour sur ma participation à Mission SOPHIE</span>
+        </a>
+      </div>
       <div class="container hero-grid reveal">
         <div class="hero-text">
           <p class="eyebrow">Portfolio étudiant GEII</p>
@@ -543,20 +550,22 @@
               <div class="radio-side" aria-hidden="true"></div>
               <div class="radio-face">
                 <div class="radio-controls">
-                  <span class="radio-knob radio-knob-decor" aria-hidden="true"></span>
                   <div class="radio-screen" aria-live="polite">
                     <div class="radio-scale" aria-hidden="true"><span></span></div>
                     <span class="radio-channel"></span>
                     <span class="radio-project"></span>
                   </div>
-                  <button class="radio-knob radio-tuner" type="button" aria-label="Changer de canal"
-                    aria-describedby="radio-instructions"></button>
+                  <div class="radio-dial">
+                    <button class="radio-knob radio-tuner" type="button" aria-label="Changer de canal"
+                      aria-describedby="radio-instructions"></button>
+                    <span aria-hidden="true">Accord</span>
+                  </div>
                 </div>
                 <div class="radio-speaker" aria-hidden="true"></div>
               </div>
             </div>
           </div>
-          <p id="radio-instructions">Fais tourner la molette de droite ou clique dessus.</p>
+          <p id="radio-instructions">Tourne la molette pour choisir un projet.</p>
           <a class="radio-link" href="#projets">Ouvrir le projet</a>
         </section>
       </div>
@@ -568,7 +577,7 @@
           <img class="about-photo" src="assets/images/photos/about.jpg" alt="Diane Lanau" width="1190" height="1190" loading="lazy" />
           <div class="section-heading">
             <h2>À propos de moi</h2>
-            <p>En BUT GEII, j’apprends à concevoir, fabriquer et tester des cartes électroniques. Je suis passionnée de radio et titulaire d’une licence radioamateur. Je participe aussi à la vie associative et je pratique la danse et la guitare.</p>
+            <p>En BUT GEII, j’apprends à concevoir, fabriquer et tester des cartes électroniques. En dehors des cours, je participe à la vie associative et je pratique la danse, la guitare et le radioamateurisme.</p>
           </div>
         </div>
 
@@ -625,7 +634,7 @@
             <h2>Centres d’intérêt</h2>
           </div>
 
-          <div class="card-grid two-cols">
+          <div class="card-grid three-cols">
             <article class="card interest-card">
               <img
                 src="assets/images/photos/danse.jpg"
@@ -647,6 +656,15 @@
               <div>
                 <h3>Guitare</h3>
                 <p class="tag">6 ans de pratique</p>
+              </div>
+            </article>
+            <article class="card interest-card">
+              <!-- Remplacer le bloc ci-dessous par une photo de la station radioamateur. -->
+              <div class="interest-photo-placeholder">Photo à venir</div>
+              <div>
+                <h3>Radioamateurisme</h3>
+                <p class="tag">Titulaire d’une licence radioamateur</p>
+                <a class="text-link" href="pages/mission-sophie.html">Mon contact avec l’ISS</a>
               </div>
             </article>
           </div>

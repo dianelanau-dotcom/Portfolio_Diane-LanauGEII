@@ -1718,13 +1718,14 @@ h3 {
 
 .radio-stage {
   container-type: inline-size;
-  perspective: 1050px;
-  padding: clamp(42px, 6vw, 70px) 5% 22px 10%;
+  perspective: 1200px;
+  padding: clamp(42px, 6vw, 70px) 5% 22px 14%;
 }
 
 .radio-cabinet {
   --dial-angle: -120deg;
   --tuning-position: 0%;
+  --cabinet-depth: 17cqw;
   position: relative;
   padding: 3.2%;
   border: 1px solid #aa7348;
@@ -1732,20 +1733,35 @@ h3 {
   background: repeating-linear-gradient(3deg, #572b1b66 0 1px, transparent 2px 6px),
     linear-gradient(165deg, #6d3b20, #b57845 21%, #65341e 54%, #aa6838 91%, #532819);
   box-shadow: inset 0 0 0 2px #f4ba7f73, inset 0 -7px 12px #371506b0,
-    -6px 11px 0 #442617, -14px 23px 24px #17253355;
-  transform: rotateY(-12deg) rotateX(5deg);
+    -12px 17px 20px #17253355;
+  transform: rotateY(25deg) rotateX(-9deg);
+  transform-style: preserve-3d;
+}
+
+.radio-side,
+.radio-cabinet::before {
+  position: absolute;
+  pointer-events: none;
+  background: repeating-linear-gradient(3deg, #a777551e 0 1px, transparent 2px 6px),
+    linear-gradient(117deg, #8b5636, #4f2c1f);
+  box-shadow: inset 0 0 0 1px #b67b50;
 }
 
 .radio-side {
-  position: absolute;
-  inset: 3% auto 4% 0;
-  width: 10%;
-  border-radius: 34% 0 0 32% / 11% 0 0 11%;
-  background: repeating-linear-gradient(90deg, #d3934b18 0 1px, transparent 2px 4px),
-    linear-gradient(90deg, #3e2318, #69412c 78%, #c08656);
-  box-shadow: inset 1px 3px 4px #ffc58555;
-  transform: translateX(-86%) skewY(-12deg);
-  transform-origin: right;
+  inset: 1% auto 1% 2%;
+  width: var(--cabinet-depth);
+  border-radius: 12px 18px 18px 12px;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+}
+
+.radio-cabinet::before {
+  inset: 2% 2% auto;
+  height: var(--cabinet-depth);
+  border-radius: 12px 12px 16px 16px;
+  transform-origin: center top;
+  transform: rotateX(-90deg);
+  content: "";
 }
 
 .radio-handle {
@@ -1763,6 +1779,7 @@ h3 {
 
 .radio-face {
   position: relative;
+  transform: translateZ(2px);
   padding: 4%;
   border: 1px solid #dcc99e;
   border-radius: 6% / 10%;
@@ -1772,7 +1789,7 @@ h3 {
 
 .radio-controls {
   display: grid;
-  grid-template-columns: 15% minmax(0, 1fr) 19%;
+  grid-template-columns: minmax(0, 1fr) max(46px, 23%);
   gap: 4%;
   align-items: center;
   margin-bottom: 5%;
@@ -1814,6 +1831,18 @@ h3 {
 .radio-channel {
   color: #e7c791;
   font-size: 0.76em;
+}
+
+.radio-dial {
+  text-align: center;
+  color: #4a2d20;
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.radio-dial > span {
+  display: block;
+  margin-top: 7px;
 }
 
 .radio-knob {
@@ -1897,7 +1926,111 @@ h3 {
     grid-template-columns: minmax(0, 100px) minmax(0, 1fr);
   }
 
-  .radio-controls {
-    grid-template-columns: 13% minmax(0, 1fr) max(44px, 19%);
+}
+
+.portfolio-home .hero {
+  position: relative;
+}
+
+.rocket-route {
+  position: relative;
+  height: 48px;
+  margin-top: -26px;
+  margin-bottom: 12px;
+}
+
+.mission-rocket {
+  position: absolute;
+  top: 0;
+  left: 18%;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  z-index: 3;
+  animation: rocket-flight 4.8s ease-in-out both;
+}
+
+.rocket-icon {
+  display: block;
+  font-size: 1.65rem;
+  transform: rotate(30deg);
+}
+
+.rocket-message {
+  position: absolute;
+  top: 38px;
+  left: clamp(-70px, -14vw, -42px);
+  width: max-content;
+  max-width: min(230px, 62vw);
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #173a64;
+  color: white;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mission-rocket:is(:hover, :focus-visible) {
+  animation-play-state: paused;
+}
+
+.mission-rocket:is(:hover, :focus-visible) .rocket-message {
+  opacity: 1;
+}
+
+@keyframes rocket-flight {
+  0% { left: 18%; transform: translateY(11px); }
+  36% { transform: translateY(-10px); }
+  67% { transform: translateY(8px); }
+  100% { left: 61%; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-rocket {
+    animation: none;
   }
+}
+
+.mission-intro {
+  max-width: 860px;
+}
+
+.mission-intro .rafale-lead {
+  max-width: 66ch;
+  margin-top: 14px;
+}
+
+.interest-photo-placeholder {
+  display: grid;
+  min-height: 90px;
+  place-items: center;
+  padding: 6px;
+  border: 1px dashed #829db5;
+  border-radius: 12px;
+  color: #315370;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* Le rythme des sections repose sur les espacements et les filets. */
+.portfolio-home :is(#apropos, #parcours, #projets, #competences) .card,
+.project-page .case-content > article.card,
+.project-page article.section-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+}
+
+.project-page .rafale-diagnosis {
+  padding: 20px 0 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
 }
