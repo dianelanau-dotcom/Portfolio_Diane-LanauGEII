@@ -1719,7 +1719,7 @@ h3 {
 .radio-stage {
   container-type: inline-size;
   perspective: 1200px;
-  padding: clamp(42px, 6vw, 70px) 5% 22px 14%;
+  padding: clamp(42px, 6vw, 70px) 14% 22px 5%;
 }
 
 .radio-cabinet {
@@ -1734,7 +1734,7 @@ h3 {
     linear-gradient(165deg, #6d3b20, #b57845 21%, #65341e 54%, #aa6838 91%, #532819);
   box-shadow: inset 0 0 0 2px #f4ba7f73, inset 0 -7px 12px #371506b0,
     -12px 17px 20px #17253355;
-  transform: rotateY(25deg) rotateX(-9deg);
+  transform: rotateY(-25deg) rotateX(-9deg);
   transform-style: preserve-3d;
 }
 
@@ -1748,11 +1748,11 @@ h3 {
 }
 
 .radio-side {
-  inset: 1% auto 1% 2%;
+  inset: 1% 2% 1% auto;
   width: var(--cabinet-depth);
   border-radius: 12px 18px 18px 12px;
-  transform-origin: left center;
-  transform: rotateY(90deg);
+  transform-origin: right center;
+  transform: rotateY(-90deg);
 }
 
 .radio-cabinet::before {
@@ -1941,14 +1941,16 @@ h3 {
 
 .mission-rocket {
   position: absolute;
-  top: 2%;
-  left: 82%;
+  top: 0;
+  left: 0;
   display: grid;
   width: 44px;
   height: 44px;
   place-items: center;
   pointer-events: auto;
-  animation: rocket-flight 4.8s ease-in-out both;
+  offset-path: ellipse(38% 25% at 48% 33%);
+  offset-rotate: 0deg;
+  animation: rocket-flight 9s linear infinite;
 }
 
 .rocket-icon {
@@ -1970,7 +1972,7 @@ h3 {
   line-height: 1.35;
   opacity: 0;
   pointer-events: none;
-  animation: rocket-message-side 4.8s step-end both;
+  animation: rocket-message-side 9s step-end infinite;
   animation-play-state: inherit;
 }
 
@@ -1983,30 +1985,28 @@ h3 {
 }
 
 @keyframes rocket-flight {
-  0% { left: 8%; top: 54%; }
-  33% { left: 23%; top: 34%; }
-  65% { left: 56%; top: 21%; }
-  100% { left: 82%; top: 2%; }
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
 }
 
 @keyframes rocket-message-side {
-  0% { right: auto; left: 0; }
-  60%, 100% { right: 0; left: auto; }
+  0%, 75%, 100% { right: 0; left: auto; }
+  25% { right: auto; left: 0; }
 }
 
 @media (max-width: 760px) {
   .mission-rocket {
-    animation-name: rocket-flight-mobile;
-  }
-
-  @keyframes rocket-flight-mobile {
-    0% { left: 12%; top: 16%; }
-    38% { left: 36%; top: 8%; }
-    100% { left: 82%; top: 2%; }
+    offset-path: ellipse(34% 10% at 48% 14%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mission-rocket {
+    top: 2%;
+    left: 82%;
+    offset-path: none;
+  }
+
   .mission-rocket,
   .rocket-message {
     animation: none;
