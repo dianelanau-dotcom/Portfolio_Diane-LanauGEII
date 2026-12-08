@@ -186,3 +186,28 @@ if (galleryItems.length > 0) {
     if (event.target === lightbox) lightbox.close();
   });
 }
+
+// Chaque canal reprend le titre et le lien d’une carte projet.
+const radio = document.querySelector('.portfolio-radio');
+const stations = [...document.querySelectorAll('#projets .project-card')];
+
+if (radio && stations.length > 0) {
+  const dial = radio.querySelector('#radio-dial');
+  const channel = radio.querySelector('.radio-channel');
+  const project = radio.querySelector('.radio-project');
+  const link = radio.querySelector('.radio-link');
+  dial.max = stations.length;
+
+  const tuneRadio = () => {
+    const station = stations[dial.valueAsNumber - 1];
+    const title = station.querySelector('h3').textContent.trim();
+    channel.textContent = `Canal ${dial.value} / ${stations.length}`;
+    project.textContent = title;
+    link.href = station.querySelector('a').href;
+    dial.setAttribute('aria-valuetext', `Canal ${dial.value}, ${title}`);
+  };
+
+  dial.addEventListener('input', tuneRadio);
+  tuneRadio();
+  radio.hidden = false;
+}
