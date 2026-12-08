@@ -275,15 +275,77 @@ const rocketLink = document.querySelector('.mission-rocket');
 const flightButton = document.querySelector('.rocket-toggle');
 
 if (rocketLink && flightButton) {
+  const route = rocketLink.parentElement;
+  const icon = rocketLink.querySelector('.rocket-icon');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const narrowScreen = window.matchMedia('(max-width: 760px)');
+  const orbitDuration = 8000;
+  let flightTime = 0;
+  let lastFrame = null;
+  let frame = null;
+  let playing = !reducedMotion.matches;
+  let hovered = false;
 
-  const setFlight = (running) => {
-    rocketLink.dataset.flight = running ? 'running' : 'paused';
-    flightButton.textContent = running ? 'Mettre la fusée en pause' : 'Lancer la fusée';
+  const drawRocket = () => {
+    const phase = flightTime * 2 * Math.PI / orbitDuration;
+    const orbitHeight = narrowScreen.matches ? 10 : 24;
+    const orbitCenterY = narrowScreen.matches ? 15 : 33;
+    const x = 48 + 36 * Math.cos(phase);
+    const y = orbitCenterY - orbitHeight * Math.sin(phase);
+
+    // La tangente utilise les dimensions réelles pour orienter le nez sur tous les écrans.
+    const dx = -36 * route.clientWidth * Math.sin(phase);
+    const dy = -orbitHeight * route.clientHeight * Math.cos(phase);
+    const heading = Math.atan2(dy, dx) * 180 / Math.PI;
+
+    rocketLink.style.left = `${x}%`;
+    rocketLink.style.top = `${y}%`;
+    rocketLink.dataset.labelSide = x < 48 ? 'right' : 'left';
+    // Le dessin d’origine pointe déjà à 55° au-dessus de l’horizontale.
+    icon.style.transform = `rotate(${heading + 55}deg)`;
   };
 
-  setFlight(!reducedMotion.matches);
-  flightButton.hidden = false;
-  flightButton.addEventListener('click', () => setFlight(rocketLink.dataset.flight !== 'running'));
+  const tick = (now) => {
+    if (lastFrame !== null) flightTime = (flightTime + now - lastFrame) % orbitDuration;
+    lastFrame = now;
+    drawRocket();
+    frame = requestAnimationFrame(tick);
+  };
+
+  const syncFlight = () => {
+    const canFly = playing && !hovered && !rocketLink.matches(':focus-visible') && !document.hidden;
+    if (canFly && frame === null) {
+      frame = requestAnimationFrame(tick);
+    } else if (!canFly && frame !== null) {
+      cancelAnimationFrame(frame);
+      frame = null;
+      lastFrame = null;
+    }
+  };
+
+  const setFlight = (running) => {
+    playing = running;
+    flightButton.textContent = running ? 'Mettre la fusée en pause' : 'Lancer la fusée';
+    syncFlight();
+  };
+
+  rocketLink.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    hovered = true;
+    syncFlight();
+  });
+  rocketLink.addEventListener('pointerleave', () => {
+    hovered = false;
+    syncFlight();
+  });
+  rocketLink.addEventListener('focus', syncFlight);
+  rocketLink.addEventListener('blur', syncFlight);
+  document.addEventListener('visibilitychange', syncFlight);
+  flightButton.addEventListener('click', () => setFlight(!playing));
   reducedMotion.addEventListener('change', (event) => setFlight(!event.matches));
+  new ResizeObserver(drawRocket).observe(route);
+
+  drawRocket();
+  setFlight(playing);
+  flightButton.hidden = false;
 }

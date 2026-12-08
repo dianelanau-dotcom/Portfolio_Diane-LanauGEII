@@ -925,11 +925,6 @@ h3 {
   *::before,
   *::after {
     transition: none !important;
-  }
-
-  :not(.mission-rocket, .rocket-message),
-  *::before,
-  *::after {
     animation: none !important;
   }
 }
@@ -1946,16 +1941,13 @@ h3 {
 
 .mission-rocket {
   position: absolute;
-  --orbit-y: 33%;
-  --orbit-height: 24%;
-  top: var(--orbit-y);
+  top: 33%;
   left: 84%;
   display: grid;
   width: 44px;
   height: 44px;
   place-items: center;
   pointer-events: auto;
-  animation: rocket-flight 8s linear infinite;
 }
 
 .rocket-icon {
@@ -1977,32 +1969,15 @@ h3 {
   line-height: 1.35;
   opacity: 0;
   pointer-events: none;
-  animation: rocket-message-side 8s step-end infinite;
-  animation-play-state: inherit;
 }
 
-.mission-rocket:is(:hover, :focus-visible, [data-flight="paused"]) {
-  animation-play-state: paused;
+.mission-rocket[data-label-side="right"] .rocket-message {
+  right: auto;
+  left: 0;
 }
 
 .mission-rocket:is(:hover, :focus-visible) .rocket-message {
   opacity: 1;
-}
-
-@keyframes rocket-flight {
-  0%, 100% { left: 84%; top: var(--orbit-y); }
-  12.5% { left: 74%; top: calc(var(--orbit-y) - var(--orbit-height) * .71); }
-  25% { left: 48%; top: calc(var(--orbit-y) - var(--orbit-height)); }
-  37.5% { left: 22%; top: calc(var(--orbit-y) - var(--orbit-height) * .71); }
-  50% { left: 12%; top: var(--orbit-y); }
-  62.5% { left: 22%; top: calc(var(--orbit-y) + var(--orbit-height) * .71); }
-  75% { left: 48%; top: calc(var(--orbit-y) + var(--orbit-height)); }
-  87.5% { left: 74%; top: calc(var(--orbit-y) + var(--orbit-height) * .71); }
-}
-
-@keyframes rocket-message-side {
-  0%, 75%, 100% { right: 0; left: auto; }
-  25% { right: auto; left: 0; }
 }
 
 .rocket-toggle {
@@ -2020,14 +1995,7 @@ h3 {
 
 @media (max-width: 760px) {
   .mission-rocket {
-    --orbit-y: 15%;
-    --orbit-height: 10%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mission-rocket:not([data-flight]) {
-    animation-play-state: paused;
+    top: 15%;
   }
 }
 
