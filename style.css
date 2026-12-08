@@ -1932,6 +1932,23 @@ h3 {
   position: relative;
 }
 
+@media (min-width: 761px) {
+  .portfolio-home .hero-grid::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -22px -20px -10px 24%;
+    background: url("assets/images/constellations.svg") center right / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .portfolio-home .portfolio-radio {
+    background: url("assets/images/constellations.svg") center / 100% 100% no-repeat;
+  }
+}
+
 .rocket-route {
   position: absolute;
   inset: 0;
