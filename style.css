@@ -1928,39 +1928,38 @@ h3 {
 
 }
 
-.portfolio-home .hero {
+.portfolio-home .hero-grid {
   position: relative;
 }
 
 .rocket-route {
-  position: relative;
-  height: 48px;
-  margin-top: -26px;
-  margin-bottom: 12px;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .mission-rocket {
   position: absolute;
-  top: 0;
-  left: 18%;
+  top: 2%;
+  left: 82%;
   display: grid;
   width: 44px;
   height: 44px;
   place-items: center;
-  z-index: 3;
+  pointer-events: auto;
   animation: rocket-flight 4.8s ease-in-out both;
 }
 
 .rocket-icon {
   display: block;
-  font-size: 1.65rem;
-  transform: rotate(30deg);
+  filter: drop-shadow(0 2px 3px #173a6438);
 }
 
 .rocket-message {
   position: absolute;
   top: 38px;
-  left: clamp(-70px, -14vw, -42px);
+  right: 0;
   width: max-content;
   max-width: min(230px, 62vw);
   padding: 8px 11px;
@@ -1971,6 +1970,8 @@ h3 {
   line-height: 1.35;
   opacity: 0;
   pointer-events: none;
+  animation: rocket-message-side 4.8s step-end both;
+  animation-play-state: inherit;
 }
 
 .mission-rocket:is(:hover, :focus-visible) {
@@ -1982,14 +1983,32 @@ h3 {
 }
 
 @keyframes rocket-flight {
-  0% { left: 18%; transform: translateY(11px); }
-  36% { transform: translateY(-10px); }
-  67% { transform: translateY(8px); }
-  100% { left: 61%; transform: translateY(0); }
+  0% { left: 8%; top: 54%; }
+  33% { left: 23%; top: 34%; }
+  65% { left: 56%; top: 21%; }
+  100% { left: 82%; top: 2%; }
+}
+
+@keyframes rocket-message-side {
+  0% { right: auto; left: 0; }
+  60%, 100% { right: 0; left: auto; }
+}
+
+@media (max-width: 760px) {
+  .mission-rocket {
+    animation-name: rocket-flight-mobile;
+  }
+
+  @keyframes rocket-flight-mobile {
+    0% { left: 12%; top: 16%; }
+    38% { left: 36%; top: 8%; }
+    100% { left: 82%; top: 2%; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mission-rocket {
+  .mission-rocket,
+  .rocket-message {
     animation: none;
   }
 }
