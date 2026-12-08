@@ -187,27 +187,86 @@ if (galleryItems.length > 0) {
   });
 }
 
-// Chaque canal reprend le titre et le lien d’une carte projet.
+// La molette sélectionne une carte projet à chaque cran.
 const radio = document.querySelector('.portfolio-radio');
 const stations = [...document.querySelectorAll('#projets .project-card')];
 
 if (radio && stations.length > 0) {
-  const dial = radio.querySelector('#radio-dial');
+  const cabinet = radio.querySelector('.radio-cabinet');
+  const tuner = radio.querySelector('.radio-tuner');
   const channel = radio.querySelector('.radio-channel');
   const project = radio.querySelector('.radio-project');
   const link = radio.querySelector('.radio-link');
-  dial.max = stations.length;
+  const firstAngle = -120;
+  const sweep = 240;
+  const lastStation = stations.length - 1;
+  let stationIndex = -1;
+  let dialAngle = firstAngle;
+  let drag;
+  let moved = false;
 
-  const tuneRadio = () => {
-    const station = stations[dial.valueAsNumber - 1];
+  const tune = (angle) => {
+    dialAngle = Math.min(firstAngle + sweep, Math.max(firstAngle, angle));
+    const progress = (dialAngle - firstAngle) / sweep;
+    cabinet.style.setProperty('--dial-angle', `${dialAngle}deg`);
+    cabinet.style.setProperty('--tuning-position', `${progress * 100}%`);
+
+    const index = Math.round(progress * lastStation);
+    if (stationIndex === index) return;
+    stationIndex = index;
+    const station = stations[index];
     const title = station.querySelector('h3').textContent.trim();
-    channel.textContent = `Canal ${dial.value} / ${stations.length}`;
+    channel.textContent = `Canal ${index + 1} / ${stations.length}`;
     project.textContent = title;
     link.href = station.querySelector('a').href;
-    dial.setAttribute('aria-valuetext', `Canal ${dial.value}, ${title}`);
+    link.setAttribute('aria-label', `Ouvrir le projet ${title}`);
   };
 
-  dial.addEventListener('input', tuneRadio);
-  tuneRadio();
+  const selectStation = (index) => {
+    tune(firstAngle + sweep * index / Math.max(1, lastStation));
+  };
+
+  const pointerAngle = (event, center) => Math.atan2(
+    event.clientY - center.y, event.clientX - center.x
+  ) * 180 / Math.PI;
+
+  tuner.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || drag) return;
+    const box = tuner.getBoundingClientRect();
+    const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    drag = { id: event.pointerId, center, angle: pointerAngle(event, center) };
+    moved = false;
+    tuner.setPointerCapture(event.pointerId);
+  });
+
+  tuner.addEventListener('pointermove', (event) => {
+    if (drag?.id !== event.pointerId) return;
+    const angle = pointerAngle(event, drag.center);
+    const delta = (angle - drag.angle + 540) % 360 - 180;
+    if (!moved && Math.abs(delta) < 6) return;
+    moved = true;
+    drag.angle = angle;
+    tune(dialAngle + delta);
+  });
+
+  tuner.addEventListener('lostpointercapture', () => {
+    if (moved) selectStation(stationIndex);
+    drag = undefined;
+  });
+
+  tuner.addEventListener('click', (event) => {
+    if (moved && event.detail > 0) return;
+    selectStation((stationIndex + 1) % stations.length);
+  });
+
+  tuner.addEventListener('keydown', (event) => {
+    const offsets = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
+    const offset = offsets[event.key];
+    if (!offset) return;
+    event.preventDefault();
+    selectStation(Math.min(lastStation, Math.max(0, stationIndex + offset)));
+  });
+
+  selectStation(0);
   radio.hidden = false;
 }

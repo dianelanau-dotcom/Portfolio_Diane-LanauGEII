@@ -536,41 +536,40 @@
           </div>
         </div>
 
-        <figure class="home-cover">
-          <img
-            src="photos-a-trier/Screenshot_20261208-160917.png"
-            alt="Diane Lanau soude une carte électronique sur un tapis bleu"
-            width="2423"
-            height="1080"
-          />
-          <figcaption>Soudure d’une carte électronique à l’atelier</figcaption>
-        </figure>
-
-        <section class="portfolio-radio" aria-labelledby="radio-title" hidden>
-          <div class="radio-intro">
-            <h2 id="radio-title">Le poste radio</h2>
-            <p>Passionnée de radio et titulaire d’une licence radioamateur, je t’invite à parcourir mes projets en changeant de canal.</p>
-          </div>
-          <div class="radio-panel">
-            <div class="radio-screen" aria-live="polite">
-              <span class="radio-channel"></span>
-              <span class="radio-project"></span>
-            </div>
-            <div class="radio-tuning">
-              <label for="radio-dial">Choisir un canal</label>
-              <input id="radio-dial" type="range" min="1" max="4" value="1" />
-              <a class="radio-link" href="#projets">Ouvrir le projet <span aria-hidden="true">↗</span></a>
+        <section class="portfolio-radio" aria-label="Radio des projets" hidden>
+          <div class="radio-stage">
+            <div class="radio-cabinet">
+              <div class="radio-handle" aria-hidden="true"></div>
+              <div class="radio-side" aria-hidden="true"></div>
+              <div class="radio-face">
+                <div class="radio-controls">
+                  <span class="radio-knob radio-knob-decor" aria-hidden="true"></span>
+                  <div class="radio-screen" aria-live="polite">
+                    <div class="radio-scale" aria-hidden="true"><span></span></div>
+                    <span class="radio-channel"></span>
+                    <span class="radio-project"></span>
+                  </div>
+                  <button class="radio-knob radio-tuner" type="button" aria-label="Changer de canal"
+                    aria-describedby="radio-instructions"></button>
+                </div>
+                <div class="radio-speaker" aria-hidden="true"></div>
+              </div>
             </div>
           </div>
+          <p id="radio-instructions">Fais tourner la molette de droite ou clique dessus.</p>
+          <a class="radio-link" href="#projets">Ouvrir le projet</a>
         </section>
       </div>
     </section>
 
     <section id="apropos" class="section-padding soft-bg">
       <div class="container reveal">
-        <div class="section-heading">
-          <h2>À propos de moi</h2>
-          <p>En BUT GEII, j’apprends à concevoir, fabriquer et tester des cartes électroniques. En dehors des cours, je partage mon temps entre les associations, la danse et la guitare.</p>
+        <div class="about-intro">
+          <img class="about-photo" src="assets/images/photos/about.jpg" alt="Diane Lanau" width="1190" height="1190" loading="lazy" />
+          <div class="section-heading">
+            <h2>À propos de moi</h2>
+            <p>En BUT GEII, j’apprends à concevoir, fabriquer et tester des cartes électroniques. Je suis passionnée de radio et titulaire d’une licence radioamateur. Je participe aussi à la vie associative et je pratique la danse et la guitare.</p>
+          </div>
         </div>
 
         <div class="about-detail-block">
