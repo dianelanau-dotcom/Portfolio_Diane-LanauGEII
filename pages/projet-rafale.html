@@ -10,12 +10,12 @@
 
   <style>
     :root {
-      --fond-page: #fffdfb;
-      --fond-doux: #fbf7f5;
+      --fond-page: #f8fcff;
+      --fond-doux: #eef8fc;
       --fond-carte: #ffffff;
-      --rose-poudre: #d7a7b3;
-      --rose-poudre-clair: #f7eef1;
-      --rose-poudre-fonce: #ad6f7f;
+      --bleu-accent: #caf0f8;
+      --bleu-accent-clair: #caf0f8;
+      --bleu-accent-fonce: #22617b;
       --bleu-geii: #24476f;
       --bleu-geii-clair: #edf3f9;
       --texte-principal: #1f2328;
@@ -38,7 +38,7 @@
 
     .project-hero {
       padding: 96px 0 44px;
-      background: linear-gradient(180deg, #fffdfb 0%, #fbf7f5 100%);
+      background: linear-gradient(180deg, #f8fcff 0%, #eef8fc 100%);
     }
 
     .project-hero-grid {
@@ -54,22 +54,6 @@
 
     .project-hero p {
       color: var(--texte-secondaire);
-    }
-
-    .project-cover {
-      border-radius: var(--radius-grand);
-      border: 1px solid var(--bordure);
-      box-shadow: var(--ombre);
-      aspect-ratio: 16 / 10;
-      height: clamp(240px, 32vw, 390px);
-      object-fit: cover;
-      width: 100%;
-    }
-
-    .project-cover.full-media {
-      object-fit: contain;
-      object-position: center;
-      background: var(--bleu-geii-clair);
     }
 
     .summary-grid {
@@ -111,7 +95,7 @@
       position: sticky;
       top: 92px;
       padding: 22px;
-      background: linear-gradient(135deg, #ffffff, var(--rose-poudre-clair));
+      background: linear-gradient(135deg, #ffffff, var(--bleu-accent-clair));
     }
 
     .case-sidebar .number {
@@ -223,7 +207,7 @@
       padding: 18px;
       border-radius: var(--radius-moyen);
       border: 1px solid var(--bordure);
-      background: linear-gradient(135deg, var(--rose-poudre-clair), var(--bleu-geii-clair));
+      background: linear-gradient(135deg, var(--bleu-accent-clair), var(--bleu-geii-clair));
     }
 
     .evidence-box h3 {
@@ -250,59 +234,11 @@
       background: #fff;
     }
 
-    .image-row,
-    .image-suggestions {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .image-row.centered-media,
-    .image-suggestions.centered-media {
-      grid-template-columns: repeat(auto-fit, minmax(220px, 300px));
-      justify-content: center;
-    }
-
-    .photo-slot {
-      margin: 0;
-      border-radius: var(--radius-moyen);
-      overflow: hidden;
-      border: 1px solid var(--bordure);
-      background: #fff;
-    }
-
-    .photo-slot img {
-      display: block;
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-    }
-
-    .photo-slot.full-card img {
-      height: 210px;
-      object-fit: contain;
-      object-position: center;
-      background: var(--bleu-geii-clair);
-    }
-
-    .photo-slot.solder-focus img {
-      height: 190px;
-      object-fit: cover;
-      object-position: 50% 64%;
-    }
-
-    .photo-slot figcaption {
-      padding: 10px 12px;
-      color: var(--texte-secondaire);
-      font-size: 0.86rem;
-    }
-
     .image-placeholder {
       min-height: 150px;
       border-radius: var(--radius-moyen);
       border: 1px dashed rgba(36, 71, 111, 0.24);
-      background: linear-gradient(135deg, rgba(247, 238, 241, 0.7), rgba(237, 243, 249, 0.75));
+      background: linear-gradient(135deg, rgba(202, 240, 248, 0.7), rgba(237, 243, 249, 0.75));
       display: grid;
       place-items: center;
       text-align: center;
@@ -317,46 +253,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .gallery-item {
-      border: 1px solid var(--bordure);
-      border-radius: var(--radius-moyen);
-      overflow: hidden;
-      background: white;
-      cursor: pointer;
-      text-align: left;
-      padding: 0;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallery-item.full-card img {
-      object-fit: contain;
-      object-position: center;
-      background: var(--bleu-geii-clair);
-    }
-
-    .gallery-item.solder-focus img {
-      object-position: 50% 64%;
-    }
-
-    .gallery-item span {
-      display: block;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      color: var(--texte-secondaire);
     }
 
     .section-heading.center {
@@ -377,17 +273,14 @@
     }
 
     .page-footer a:hover {
-      color: var(--rose-poudre-fonce);
+      color: var(--bleu-accent-fonce);
     }
 
     @media (max-width: 900px) {
       .case-grid,
-      .image-row,
-      .image-suggestions,
       .two-soft-columns,
       .transversal-grid,
       .retrospective-grid,
-      .gallery,
       .summary-grid {
         grid-template-columns: 1fr;
       }
@@ -453,11 +346,19 @@
           </div>
         </div>
 
-        <img
-          class="project-cover full-media"
-          src="../assets/images/photos/rafale-cover.jpg"
-          alt="Image principale du projet carte lumière Rafale"
-        />
+        <div class="project-gallery project-gallery-cover" role="group" aria-label="Aperçu du projet">
+          <div class="project-gallery-track">
+            <figure class="photo-slot">
+              <img src="../assets/images/photos/rafale-cover.jpg" alt="Image principale du projet carte lumière Rafale" />
+              <figcaption>Image principale du projet carte lumière Rafale</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="../assets/images/photos/rafale-circuit-fini-horizontal.jpg" alt="Circuit lumière terminé" loading="lazy" />
+              <figcaption>Circuit lumière terminé</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -511,16 +412,18 @@
           <article class="card">
          
 
-            <div class="image-suggestions centered-media">
-              <figure class="photo-slot full-card">
-                <img src="../assets/images/photos/rafale-circuit-fini-horizontal.jpg" alt="Vue du circuit fini" />
-                <figcaption>Vue du circuit fini</figcaption>
-              </figure>
+            <div class="project-gallery" role="group" aria-label="Photos de cette étape">
+              <div class="project-gallery-track">
+                <figure class="photo-slot">
+                  <img src="../assets/images/photos/rafale-circuit-fini-horizontal.jpg" alt="Vue du circuit fini" />
+                  <figcaption>Vue du circuit fini</figcaption>
+                </figure>
 
-              <figure class="photo-slot">
-                <img src="../assets/images/photos/rafale-pcb-3d.jpg" alt="Vue 3D du PCB" />
-                <figcaption>Vue 3D du PCB</figcaption>
-              </figure>
+                <figure class="photo-slot">
+                  <img src="../assets/images/photos/rafale-pcb-3d.jpg" alt="Vue 3D du PCB" />
+                  <figcaption>Vue 3D du PCB</figcaption>
+                </figure>
+              </div>
             </div>
           </article>
         </div>
@@ -560,16 +463,18 @@
             </ul>
           </div>
 
-          <div class="image-row centered-media">
-            <figure class="photo-slot">
-              <img src="../assets/images/photos/rafale-ares.jpg" alt="Capture ARES" />
-              <figcaption>Routage ARES</figcaption>
-            </figure>
+          <div class="project-gallery" role="group" aria-label="Photos de cette étape">
+            <div class="project-gallery-track">
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/rafale-ares.jpg" alt="Capture ARES" />
+                <figcaption>Routage ARES</figcaption>
+              </figure>
 
-            <figure class="photo-slot solder-focus">
-              <img src="../assets/images/photos/rafale-soudure.jpg" alt="Soudure des composants" />
-              <figcaption>Soudure des composants</figcaption>
-            </figure>
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/rafale-soudure.jpg" alt="Soudure des composants" />
+                <figcaption>Soudure des composants</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
       </div>
@@ -602,11 +507,18 @@
             </ul>
           </div>
 
-          <div class="image-row centered-media">
-            <figure class="photo-slot">
-              <img src="../assets/images/photos/rafale-oscillo-apres.jpg" alt="Signal observé après réglage de l’oscilloscope" />
-              <figcaption>Signal observé après réglage</figcaption>
-            </figure>
+          <div class="project-gallery" role="group" aria-label="Photos de cette étape">
+            <div class="project-gallery-track">
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/rafale-oscillo-apres.jpg" alt="Signal observé après réglage de l’oscilloscope" />
+                <figcaption>Signal observé après réglage</figcaption>
+              </figure>
+
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/rafale-multimetre.jpg" alt="Mesure au multimètre" loading="lazy" />
+                <figcaption>Mesure au multimètre</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
       </div>
@@ -751,37 +663,39 @@
           <h2>Galerie du projet</h2>
         </div>
 
-       <div class="gallery">
-  <button class="gallery-item">
-    <img src="../assets/images/photos/rafale-ares.jpg" alt="Routage ARES" />
-    <span>Routage ARES</span>
-  </button>
+       <div class="project-gallery" role="group" aria-label="Galerie du projet">
+         <div class="project-gallery-track">
+           <button class="gallery-item">
+             <img src="../assets/images/photos/rafale-ares.jpg" alt="Routage ARES" />
+             <span>Routage ARES</span>
+           </button>
 
-  <button class="gallery-item">
-    <img src="../assets/images/photos/rafale-pcb-3d.jpg" alt="Vue 3D du PCB" />
-    <span>Vue 3D du PCB</span>
-  </button>
+           <button class="gallery-item">
+             <img src="../assets/images/photos/rafale-pcb-3d.jpg" alt="Vue 3D du PCB" />
+             <span>Vue 3D du PCB</span>
+           </button>
 
-  <button class="gallery-item">
-    <img src="../assets/images/photos/rafale-percage.jpg" alt="Perçage de la carte" />
-    <span>Perçage de la carte</span>
-  </button>
+           <button class="gallery-item">
+             <img src="../assets/images/photos/rafale-percage.jpg" alt="Perçage de la carte" />
+             <span>Perçage de la carte</span>
+           </button>
 
-  <button class="gallery-item solder-focus">
-    <img src="../assets/images/photos/rafale-soudure.jpg" alt="Soudure des composants" />
-    <span>Soudure des composants</span>
-  </button>
+           <button class="gallery-item">
+             <img src="../assets/images/photos/rafale-soudure.jpg" alt="Soudure des composants" />
+             <span>Soudure des composants</span>
+           </button>
 
-  <button class="gallery-item full-card">
-    <img src="../assets/images/photos/rafale-circuit-fini-horizontal.jpg" alt="Carte terminée" />
-    <span>Carte terminée</span>
-  </button>
+           <button class="gallery-item">
+             <img src="../assets/images/photos/rafale-circuit-fini-horizontal.jpg" alt="Carte terminée" />
+             <span>Carte terminée</span>
+           </button>
 
-  <button class="gallery-item">
-    <img src="../assets/images/photos/rafale-oscillo-apres.jpg" alt="Signal observé après réglage" />
-    <span>Signal observé après réglage</span>
-  </button>
-</div>
+           <button class="gallery-item">
+             <img src="../assets/images/photos/rafale-oscillo-apres.jpg" alt="Signal observé après réglage" />
+             <span>Signal observé après réglage</span>
+           </button>
+         </div>
+       </div>
       </div>
     </section>
 

@@ -10,12 +10,12 @@
 
   <style>
     :root {
-      --fond-page: #fffdfb;
-      --fond-doux: #fbf7f5;
+      --fond-page: #f8fcff;
+      --fond-doux: #eef8fc;
       --fond-carte: #ffffff;
-      --rose-poudre: #d7a7b3;
-      --rose-poudre-clair: #f7eef1;
-      --rose-poudre-fonce: #ad6f7f;
+      --bleu-accent: #caf0f8;
+      --bleu-accent-clair: #caf0f8;
+      --bleu-accent-fonce: #22617b;
       --bleu-geii: #24476f;
       --bleu-geii-clair: #edf3f9;
       --texte-principal: #1f2328;
@@ -38,7 +38,7 @@
 
     .project-hero {
       padding: 96px 0 44px;
-      background: linear-gradient(180deg, #fffdfb 0%, #fbf7f5 100%);
+      background: linear-gradient(180deg, #f8fcff 0%, #eef8fc 100%);
     }
 
     .project-hero-grid {
@@ -54,22 +54,6 @@
 
     .project-hero p {
       color: var(--texte-secondaire);
-    }
-
-    .project-cover {
-      border-radius: var(--radius-grand);
-      border: 1px solid var(--bordure);
-      box-shadow: var(--ombre);
-      aspect-ratio: 16 / 10;
-      height: clamp(240px, 32vw, 390px);
-      object-fit: cover;
-      width: 100%;
-    }
-
-    .project-cover.full-media {
-      object-fit: contain;
-      object-position: center;
-      background: var(--bleu-geii-clair);
     }
 
     .summary-grid {
@@ -111,7 +95,7 @@
       position: sticky;
       top: 92px;
       padding: 22px;
-      background: linear-gradient(135deg, #ffffff, var(--rose-poudre-clair));
+      background: linear-gradient(135deg, #ffffff, var(--bleu-accent-clair));
     }
 
     .case-sidebar .number {
@@ -223,7 +207,7 @@
       padding: 18px;
       border-radius: var(--radius-moyen);
       border: 1px solid var(--bordure);
-      background: linear-gradient(135deg, var(--rose-poudre-clair), var(--bleu-geii-clair));
+      background: linear-gradient(135deg, var(--bleu-accent-clair), var(--bleu-geii-clair));
     }
 
     .evidence-box h3 {
@@ -250,60 +234,11 @@
       background: #fff;
     }
 
-    .image-row,
-    .image-suggestions {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .image-row.centered-media,
-    .image-suggestions.centered-media {
-      grid-template-columns: repeat(auto-fit, minmax(220px, 320px));
-      justify-content: center;
-    }
-
-    .photo-slot {
-      margin: 0;
-      border-radius: var(--radius-moyen);
-      overflow: hidden;
-      border: 1px solid var(--bordure);
-      background: #fff;
-      cursor: pointer;
-    }
-
-    .photo-slot img {
-      display: block;
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-    }
-
-    .photo-slot.full-media img {
-      height: 230px;
-      object-fit: contain;
-      object-position: center;
-      background: var(--bleu-geii-clair);
-    }
-
-    .gallery-item.full-media img {
-      object-fit: contain;
-      object-position: center;
-      background: var(--bleu-geii-clair);
-    }
-
-    .photo-slot figcaption {
-      padding: 10px 12px;
-      color: var(--texte-secondaire);
-      font-size: 0.86rem;
-    }
-
     .image-placeholder {
       min-height: 150px;
       border-radius: var(--radius-moyen);
       border: 1px dashed rgba(36, 71, 111, 0.24);
-      background: linear-gradient(135deg, rgba(247, 238, 241, 0.7), rgba(237, 243, 249, 0.75));
+      background: linear-gradient(135deg, rgba(202, 240, 248, 0.7), rgba(237, 243, 249, 0.75));
       display: grid;
       place-items: center;
       text-align: center;
@@ -318,16 +253,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .gallery .image-placeholder {
-      min-height: 170px;
     }
 
     .section-heading.center {
@@ -348,17 +273,14 @@
     }
 
     .page-footer a:hover {
-      color: var(--rose-poudre-fonce);
+      color: var(--bleu-accent-fonce);
     }
 
     @media (max-width: 900px) {
       .case-grid,
-      .image-row,
-      .image-suggestions,
       .two-soft-columns,
       .transversal-grid,
       .retrospective-grid,
-      .gallery,
       .summary-grid {
         grid-template-columns: 1fr;
       }
@@ -423,11 +345,19 @@
           </div>
         </div>
 
-        <img
-          class="project-cover full-media"
-          src="../assets/images/photos/project-kart-card.jpg"
-          alt="Image principale du projet Kart à Hélice"
-        />
+        <div class="project-gallery project-gallery-cover" role="group" aria-label="Aperçu du projet">
+          <div class="project-gallery-track">
+            <figure class="photo-slot">
+              <img src="../assets/images/photos/project-kart-card.jpg" alt="Image principale du projet Kart à Hélice" />
+              <figcaption>Image principale du projet Kart à Hélice</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="../assets/images/photos/kah-vue-kart.jpg" alt="Vue du kart à hélice" loading="lazy" />
+              <figcaption>Vue du kart à hélice</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
 
     
@@ -487,16 +417,18 @@
           </article>
 
           <article class="card">
-            <div class="image-row centered-media">
-              <figure class="photo-slot full-media">
-                <img src="../assets/images/photos/kah-vue-kart.jpg" alt="Vue du kart à hélice" />
-                <figcaption>Vue du kart</figcaption>
-              </figure>
+            <div class="project-gallery" role="group" aria-label="Photos de cette étape">
+              <div class="project-gallery-track">
+                <figure class="photo-slot">
+                  <img src="../assets/images/photos/kah-vue-kart.jpg" alt="Vue du kart à hélice" />
+                  <figcaption>Vue du kart</figcaption>
+                </figure>
 
-              <figure class="photo-slot full-media">
-                <img src="../assets/images/photos/kah-carte-emetteur-180.jpg" alt="Carte électronique du kart à hélice" />
-                <figcaption>Carte électronique</figcaption>
-              </figure>
+                <figure class="photo-slot">
+                  <img src="../assets/images/photos/kah-carte-emetteur-180.jpg" alt="Carte électronique du kart à hélice" />
+                  <figcaption>Carte électronique</figcaption>
+                </figure>
+              </div>
             </div>
           </article>
         </div>
@@ -537,11 +469,18 @@
             </ul>
           </div>
 
-          <div class="image-row centered-media">
-            <figure class="photo-slot full-media">
-              <img src="../assets/images/photos/kah-vue-kart.jpg" alt="Kart miniature et architecture générale" />
-              <figcaption>Produit complet</figcaption>
-            </figure>
+          <div class="project-gallery" role="group" aria-label="Photos de cette étape">
+            <div class="project-gallery-track">
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/kah-vue-kart.jpg" alt="Kart miniature et architecture générale" />
+                <figcaption>Produit complet</figcaption>
+              </figure>
+
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/kah-carte-emetteur-180.jpg" alt="Carte émetteur" loading="lazy" />
+                <figcaption>Carte émetteur</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
       </div>
@@ -592,21 +531,23 @@
             </p>
           </div>
 
-          <div class="image-row centered-media">
-            <figure class="photo-slot full-media">
-              <img src="../assets/images/photos/kah-carte-emetteur-180.jpg" alt="Carte émetteur du kart à hélice" />
-              <figcaption>Carte émetteur</figcaption>
-            </figure>
+          <div class="project-gallery" role="group" aria-label="Photos de cette étape">
+            <div class="project-gallery-track">
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/kah-carte-emetteur-180.jpg" alt="Carte émetteur du kart à hélice" />
+                <figcaption>Carte émetteur</figcaption>
+              </figure>
 
-            <figure class="photo-slot full-media">
-              <img src="../assets/images/photos/kah-controle-carte.jpg" alt="Implémentation des composants du kart" />
-              <figcaption>Implémentation des composants</figcaption>
-            </figure>
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/kah-controle-carte.jpg" alt="Implémentation des composants du kart" />
+                <figcaption>Implémentation des composants</figcaption>
+              </figure>
 
-            <figure class="photo-slot full-media">
-              <img src="../assets/images/photos/kah-assemblage.jpg" alt="Dessoudage sur le prototype du kart" />
-              <figcaption>Dessoudage</figcaption>
-            </figure>
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/kah-assemblage.jpg" alt="Dessoudage sur le prototype du kart" />
+                <figcaption>Dessoudage</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
       </div>
@@ -685,11 +626,18 @@
             </ul>
           </div>
 
-          <div class="image-row centered-media">
-            <figure class="photo-slot full-media">
-              <img src="../assets/images/photos/kah-oscilloscope.jpg" alt="Lecture de trame à l'oscilloscope pendant les essais" />
-              <figcaption>Lecture de trame</figcaption>
-            </figure>
+          <div class="project-gallery" role="group" aria-label="Photos de cette étape">
+            <div class="project-gallery-track">
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/kah-oscilloscope.jpg" alt="Lecture de trame à l'oscilloscope pendant les essais" />
+                <figcaption>Lecture de trame</figcaption>
+              </figure>
+
+              <figure class="photo-slot">
+                <img src="../assets/images/photos/kah-controle-carte.jpg" alt="Contrôle de la carte" loading="lazy" />
+                <figcaption>Contrôle de la carte</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
       </div>
@@ -888,31 +836,33 @@
           <h2>Galerie du projet</h2>
         </div>
 
-        <div class="gallery">
-          <button class="gallery-item full-media">
-            <img src="../assets/images/photos/kah-vue-kart.jpg" alt="Vue du kart à hélice" />
-            <span>Vue du kart</span>
-          </button>
+        <div class="project-gallery" role="group" aria-label="Galerie du projet">
+          <div class="project-gallery-track">
+            <button class="gallery-item">
+              <img src="../assets/images/photos/kah-vue-kart.jpg" alt="Vue du kart à hélice" />
+              <span>Vue du kart</span>
+            </button>
 
-          <button class="gallery-item full-media">
-            <img src="../assets/images/photos/kah-carte-emetteur-180.jpg" alt="Carte émetteur du kart" />
-            <span>Carte émetteur</span>
-          </button>
+            <button class="gallery-item">
+              <img src="../assets/images/photos/kah-carte-emetteur-180.jpg" alt="Carte émetteur du kart" />
+              <span>Carte émetteur</span>
+            </button>
 
-          <button class="gallery-item">
-            <img src="../assets/images/photos/kah-oscilloscope.jpg" alt="Lecture de trame à l'oscilloscope" />
-            <span>Lecture de trame</span>
-          </button>
+            <button class="gallery-item">
+              <img src="../assets/images/photos/kah-oscilloscope.jpg" alt="Lecture de trame à l'oscilloscope" />
+              <span>Lecture de trame</span>
+            </button>
 
-          <button class="gallery-item full-media">
-            <img src="../assets/images/photos/kah-controle-carte.jpg" alt="Implémentation des composants" />
-            <span>Implémentation des composants</span>
-          </button>
+            <button class="gallery-item">
+              <img src="../assets/images/photos/kah-controle-carte.jpg" alt="Implémentation des composants" />
+              <span>Implémentation des composants</span>
+            </button>
 
-          <button class="gallery-item full-media">
-            <img src="../assets/images/photos/kah-assemblage.jpg" alt="Dessoudage sur le prototype" />
-            <span>Dessoudage</span>
-          </button>
+            <button class="gallery-item">
+              <img src="../assets/images/photos/kah-assemblage.jpg" alt="Dessoudage sur le prototype" />
+              <span>Dessoudage</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>

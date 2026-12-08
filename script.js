@@ -95,19 +95,60 @@ const activeLinkObserver = new IntersectionObserver(
 
 sections.forEach((section) => activeLinkObserver.observe(section));
 
-// =========================
-// GALERIE AVEC ZOOM / LIGHTBOX
-// Cette partie fonctionne seulement si la page contient une galerie.
-// =========================
+// Défilement indépendant pour chaque galerie.
+document.querySelectorAll('.project-gallery').forEach((gallery) => {
+  const track = gallery.querySelector('.project-gallery-track');
+  const slides = [...track.children];
+  const controls = document.createElement('div');
+  controls.className = 'project-gallery-controls';
+  controls.innerHTML = `
+    <button type="button" aria-label="Image précédente">←</button>
+    <span aria-live="polite"></span>
+    <button type="button" aria-label="Image suivante">→</button>
+  `;
+  gallery.appendChild(controls);
+
+  const [previous, counter, next] = controls.children;
+  const slideOffset = (slide) => slide.offsetLeft - slides[0].offsetLeft;
+  const currentIndex = () => slides.findLastIndex(
+    (slide) => slideOffset(slide) <= track.scrollLeft + track.clientWidth / 2
+  );
+
+  const updateControls = () => {
+    const index = currentIndex();
+    const position = `${index + 1} / ${slides.length}`;
+    if (counter.textContent !== position) counter.textContent = position;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === slides.length - 1));
+  };
+
+  const move = (direction) => {
+    const target = slides[currentIndex() + direction];
+    if (!target) return;
+    track.scrollTo({
+      left: slideOffset(target),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  };
+
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', updateControls, { passive: true });
+  new ResizeObserver(updateControls).observe(track);
+  updateControls();
+});
+
+// Agrandissement des photos.
 const galleryItems = document.querySelectorAll('.gallery-item, .photo-slot');
 
 if (galleryItems.length > 0) {
-  const lightbox = document.createElement('div');
+  const lightbox = document.createElement('dialog');
   lightbox.className = 'lightbox';
+  lightbox.setAttribute('aria-label', 'Image agrandie');
   lightbox.innerHTML = `
-    <button class="lightbox-close" aria-label="Fermer l'image agrandie">×</button>
+    <button type="button" class="lightbox-close" aria-label="Fermer l'image agrandie" autofocus>×</button>
     <div class="lightbox-content">
-      <img src="" alt="Image agrandie" />
+      <img alt="" />
       <p class="lightbox-caption"></p>
     </div>
   `;
@@ -115,29 +156,33 @@ if (galleryItems.length > 0) {
 
   const lightboxImage = lightbox.querySelector('img');
   const lightboxCaption = lightbox.querySelector('.lightbox-caption');
-  const closeButton = lightbox.querySelector('.lightbox-close');
 
   galleryItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      const img = item.querySelector('img');
-      if (!img) return;
-      const caption = item.querySelector('span')?.textContent || item.querySelector('figcaption')?.textContent || img.alt;
+    const img = item.querySelector('img');
+    const caption = item.querySelector('span, figcaption')?.textContent || img.alt;
+    item.setAttribute('aria-label', `Agrandir : ${caption}`);
 
+    if (item.tagName === 'FIGURE') {
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      item.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          item.click();
+        }
+      });
+    }
+
+    item.addEventListener('click', () => {
       lightboxImage.src = img.src;
       lightboxImage.alt = img.alt;
       lightboxCaption.textContent = caption;
-      lightbox.classList.add('open');
+      lightbox.showModal();
     });
   });
 
-  const closeLightbox = () => lightbox.classList.remove('open');
-
-  closeButton.addEventListener('click', closeLightbox);
+  lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
   lightbox.addEventListener('click', (event) => {
-    if (event.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeLightbox();
+    if (event.target === lightbox) lightbox.close();
   });
 }
