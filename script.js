@@ -270,3 +270,20 @@ if (radio && stations.length > 0) {
   selectStation(0);
   radio.hidden = false;
 }
+
+const rocketLink = document.querySelector('.mission-rocket');
+const flightButton = document.querySelector('.rocket-toggle');
+
+if (rocketLink && flightButton) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const setFlight = (running) => {
+    rocketLink.dataset.flight = running ? 'running' : 'paused';
+    flightButton.textContent = running ? 'Mettre la fusée en pause' : 'Lancer la fusée';
+  };
+
+  setFlight(!reducedMotion.matches);
+  flightButton.hidden = false;
+  flightButton.addEventListener('click', () => setFlight(rocketLink.dataset.flight !== 'running'));
+  reducedMotion.addEventListener('change', (event) => setFlight(!event.matches));
+}

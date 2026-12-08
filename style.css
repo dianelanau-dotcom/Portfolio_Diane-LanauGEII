@@ -925,6 +925,11 @@ h3 {
   *::before,
   *::after {
     transition: none !important;
+  }
+
+  :not(.mission-rocket, .rocket-message),
+  *::before,
+  *::after {
     animation: none !important;
   }
 }
@@ -1941,16 +1946,16 @@ h3 {
 
 .mission-rocket {
   position: absolute;
-  top: 0;
-  left: 0;
+  --orbit-y: 33%;
+  --orbit-height: 24%;
+  top: var(--orbit-y);
+  left: 84%;
   display: grid;
   width: 44px;
   height: 44px;
   place-items: center;
   pointer-events: auto;
-  offset-path: ellipse(38% 25% at 48% 33%);
-  offset-rotate: 0deg;
-  animation: rocket-flight 9s linear infinite;
+  animation: rocket-flight 8s linear infinite;
 }
 
 .rocket-icon {
@@ -1972,11 +1977,11 @@ h3 {
   line-height: 1.35;
   opacity: 0;
   pointer-events: none;
-  animation: rocket-message-side 9s step-end infinite;
+  animation: rocket-message-side 8s step-end infinite;
   animation-play-state: inherit;
 }
 
-.mission-rocket:is(:hover, :focus-visible) {
+.mission-rocket:is(:hover, :focus-visible, [data-flight="paused"]) {
   animation-play-state: paused;
 }
 
@@ -1985,8 +1990,14 @@ h3 {
 }
 
 @keyframes rocket-flight {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
+  0%, 100% { left: 84%; top: var(--orbit-y); }
+  12.5% { left: 74%; top: calc(var(--orbit-y) - var(--orbit-height) * .71); }
+  25% { left: 48%; top: calc(var(--orbit-y) - var(--orbit-height)); }
+  37.5% { left: 22%; top: calc(var(--orbit-y) - var(--orbit-height) * .71); }
+  50% { left: 12%; top: var(--orbit-y); }
+  62.5% { left: 22%; top: calc(var(--orbit-y) + var(--orbit-height) * .71); }
+  75% { left: 48%; top: calc(var(--orbit-y) + var(--orbit-height)); }
+  87.5% { left: 74%; top: calc(var(--orbit-y) + var(--orbit-height) * .71); }
 }
 
 @keyframes rocket-message-side {
@@ -1994,22 +2005,29 @@ h3 {
   25% { right: auto; left: 0; }
 }
 
+.rocket-toggle {
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue-geii);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 @media (max-width: 760px) {
   .mission-rocket {
-    offset-path: ellipse(34% 10% at 48% 14%);
+    --orbit-y: 15%;
+    --orbit-height: 10%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mission-rocket {
-    top: 2%;
-    left: 82%;
-    offset-path: none;
-  }
-
-  .mission-rocket,
-  .rocket-message {
-    animation: none;
+  .mission-rocket:not([data-flight]) {
+    animation-play-state: paused;
   }
 }
 
